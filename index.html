@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos Escolares - Quiz</title>
+    <!-- Importando os arquivos de estilo -->
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/responsivo.css">
+</head>
+<body>
+    <!-- Efeito de pétalas -->
+    <div id="petalas-container"></div>
+    <main class="conteudo">
+        <!-- Tela inicial com imagem central e botão iniciar -->
+        <div id="tela-inicial">
+            <div class="imagem-central">
+                <img src="src/imagens/main.pnj.png" alt="Imagem Central" id="imagem-central">
+            </div>
+            <div class="area-iniciar">
+                <button id="botao-iniciar">Iniciar</button>
+            </div>
+            <div class="area-ranking">
+        <button id="botao-ranking">Ranking</button>
+        <!-- Botão para o GitHub do usuário -->
+        <a id="btn-github" class="btn-github" href="https://github.com/Wenderson-jesus-souza?tab=repositories" target="_blank" rel="noopener noreferrer" title="Meu GitHub">
+            <img src="src/imagens/github.png" alt="GitHub" class="github-img">
+        </a>
+    </div>
+            <div id="botoes-fases" class="button-questoes">
+                <!-- Botões das fases -->
+            </div>
+        </div>
+
+        <!-- Área do quiz (pergunta e opções) -->
+        <div id="quiz-container" style="display:none;">
+            <h2 id="pergunta"></h2>
+            <div id="opcoes-imagens" class="imagens">
+                <!-- Opções serão criadas pelo JS -->
+            </div>
+            <button id="voltar-fases" style="margin-top:20px;">Voltar para Fases</button>
+        </div>
+
+        <!-- Modal de erro para o modo aleatório -->
+        <div id="modal-erro" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:100; align-items:center; justify-content:center; flex-direction:column;">
+            <div style="background:#1a1a1a; padding:40px 30px; border-radius:16px; box-shadow:0 2px 16px #000a; text-align:center;">
+                <h2 style="color:#fff; margin-bottom:20px;">Você errou! 😢</h2>
+                <p style="color:#fff; margin-bottom:30px;">Tente novamente desde o início.</p>
+                <button id="btn-voltar-inicio" style="padding:16px 40px; font-size:1.2rem; background:#d90429; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Voltar para tela inicial</button>
+            </div>
+        </div>
+
+        <!-- Modal de erro para seleção de fases -->
+        <div id="modal-erro-fase" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:100; align-items:center; justify-content:center; flex-direction:column;">
+            <div style="background:#1a1a1a; padding:40px 30px; border-radius:16px; box-shadow:0 2px 16px #000a; text-align:center;">
+                <h2 style="color:#fff; margin-bottom:20px;">Você errou! 😢</h2>
+                <p style="color:#fff; margin-bottom:30px;">Tente novamente ou volte para o início.</p>
+                <button id="btn-tentar-novamente" style="padding:16px 40px; font-size:1.2rem; background:#d90429; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold; margin-right:10px;">Tentar novamente</button>
+                <button id="btn-voltar-inicio-fase" style="padding:16px 40px; font-size:1.2rem; background:#222; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Voltar para tela inicial</button>
+            </div>
+        </div>
+
+        <!-- Modal de acerto para seleção de fases -->
+        <div id="modal-acerto-fase" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:100; align-items:center; justify-content:center; flex-direction:column;">
+            <div style="background:#1a1a1a; padding:40px 30px; border-radius:16px; box-shadow:0 2px 16px #000a; text-align:center;">
+                <h2 style="color:#fff; margin-bottom:20px;">Parabéns! Você acertou! 🎉</h2>
+                <button id="btn-proxima-fase" style="padding:16px 40px; font-size:1.2rem; background:#1ed760; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold; margin-right:10px;">Próxima fase</button>
+                <button id="btn-voltar-inicio-acerto" style="padding:16px 40px; font-size:1.2rem; background:#222; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Voltar para tela inicial</button>
+            </div>
+        </div>
+    </main>
+
+<!-- Modal de ranking (preenchido pelo JS) -->
+<div id="modal-ranking" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;">
+  <div style="background:#222;padding:24px;border-radius:12px;max-width:90vw;width:720px;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="color:#fff;margin:0">Ranking</h3>
+      <button id="fechar-ranking" style="background:transparent;border:1px solid rgba(255,255,255,0.08);color:#fff;padding:6px 10px;border-radius:6px;cursor:pointer">Fechar</button>
+    </div>
+    <div id="ranking-tabela" style="max-height:60vh;overflow:auto"></div>
+  </div>
+</div>
+
+<!-- Firebase App (necessário) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<!-- Firebase Firestore -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+
+<!-- Seus scripts JS (garanta que esses caminhos existam) -->
+<script src="src/js/petalas.js"></script>
+<script src="src/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* Responsividade para garantir imagem 100% da tela em todos os tamanhos */
+@media (max-width: 600px) {
+	.imagem-central, .imagem-central img {
+		width: 100vw !important;
+		height: 100vh !important;
+		min-width: 100vw !important;
+		min-height: 100vh !important;
+		object-fit: cover !important;
+	}
+	.area-iniciar {
+		top: 35%;
+	}
+	#botao-iniciar {
+		font-size: 1.1rem;
+		padding: 12px 30px;
+	}
+	#botoes-fases {
+		gap: 6px;
+	}
+	.botao-fase {
+		font-size: 0.95rem;
+		padding: 7px 12px;
+	}
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+	.imagem-central, .imagem-central img {
+		width: 100vw !important;
+		height: 100vh !important;
+		min-width: 100vw !important;
+		min-height: 100vh !important;
+		object-fit: cover !important;
+	}
+	.area-iniciar {
+		top: 38%;
+	}
+	#botao-iniciar {
+		font-size: 1.2rem;
+		padding: 14px 40px;
+	}
+	#botoes-fases {
+		gap: 8px;
+	}
+	.botao-fase {
+		font-size: 1rem;
+		padding: 8px 15px;
+	}
+}
+
+@media (min-width: 1025px) {
+	.imagem-central, .imagem-central img {
+		width: 100vw !important;
+		height: 100vh !important;
+		min-width: 100vw !important;
+		min-height: 100vh !important;
+		object-fit: cover !important;
+	}
+}
+/* Responsividade para dispositivos móveis */
+@media (max-width: 600px) {
+	.imagem-central {
+		height: 35vh;
+	}
+	#botao-iniciar {
+		font-size: 1.1rem;
+		padding: 12px 30px;
+	}
+	#botoes-fases {
+		gap: 6px;
+	}
+	.botao-fase {
+		font-size: 0.95rem;
+		padding: 7px 12px;
+	}
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+	.imagem-central {
+		height: 45vh;
+	}
+	#botao-iniciar {
+		font-size: 1.2rem;
+		padding: 14px 40px;
+	}
+	#botoes-fases {
+		gap: 8px;
+	}
+	.botao-fase {
+		font-size: 1rem;
+		padding: 8px 15px;
+	}
+}
+
+@media (min-width: 1025px) {
+	.imagem-central {
+		height: 60vh;
+	}
+}
